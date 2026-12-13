@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\ge 3$ and $1\\le c\\le n-2$, let $\\mathcal H(n,c)$ be the finite simple connected graphs of order $n$ with exactly $c$ cut vertices.",
+      "id": "admissible-graphs",
+      "lean_fragment": "def cutChainFeasibleScores (n c : ℕ) : Set ℕ :=\n  {m | ∃ (V : Type u) (_ : Finite V) (G : SimpleGraph V), G.Connected ∧\n    Nat.card V = n ∧ cutChainCutCount G = c ∧ cutChainConnectedSetCount G = m}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n c : ℕ, 3 ≤ n → 1 ≤ c → c ≤ n - 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N(G)$ for the number of nonempty vertex subsets inducing a connected subgraph of $G$.",
+      "id": "connected-set-count",
+      "lean_fragment": "noncomputable def cutChainConnectedSetCount {V : Type*} (G : SimpleGraph V) : ℕ :=\n  Nat.card {S : Set V // (G.induce S).Connected}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex is a cut vertex if deleting it and its incident edges disconnects the graph.",
+      "id": "cut-vertex-count",
+      "lean_fragment": "noncomputable def cutChainCutCount {V : Type*} (G : SimpleGraph V) : ℕ :=\n  Nat.card {v : V // ¬ (G.induce ({v}ᶜ : Set V)).Connected}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $2\\le a\\le b$ with $a+b=n-c+2$, form the chain $\\operatorname{Ch}(a,c,b)$ from a path on $c$ vertices by identifying its two endpoints with the roots of gadgets of orders $a$ and $b$, respectively. When $c=1$ both roots are identified with the sole path vertex. The gadget of order two is a rooted edge, the gadget of order three is a fork rooted at the common endpoint of its two edges, and a gadget of order at least four is a cycle rooted at one of its vertices.",
+      "id": "chain-graph",
+      "lean_fragment": "abbrev CutChainVertex (p length q : ℕ) := Fin (length + 1) ⊕ (Fin p ⊕ Fin q)\n\n/-- One orientation of the edges of the spine and its two rooted gadgets. -/\ndef cutChainArc (p length q : ℕ) : CutChainVertex p length q → CutChainVertex p length q → Prop\n  | .inl i, .inl j => i.val + 1 = j.val\n  | .inl i, .inr (.inl j) => i.val = 0 ∧ (p ≤ 2 ∨ j.val = 0 ∨ j.val + 1 = p)\n  | .inl i, .inr (.inr j) => i.val = length ∧ (q ≤ 2 ∨ j.val = 0 ∨ j.val + 1 = q)\n  | .inr (.inl i), .inr (.inl j) => 3 ≤ p ∧ i.val + 1 = j.val\n  | .inr (.inr i), .inr (.inr j) => 3 ≤ q ∧ i.val + 1 = j.val\n  | _, _ => False\n\ndef cutChainGraph (p length q : ℕ) : SimpleGraph (CutChainVertex p length q) :=\n  SimpleGraph.fromRel (cutChainArc p length q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M(n,c)$ be the least of the scores of these explicit chains. Their scores can be computed by\n$$N(\\operatorname{Ch}(a,c,b))=\\binom{c-1}{2}+2c-1+(c+1)(X_a+X_b)+X_aX_b-\\delta_a-\\delta_b,$$\nwhere $X_j=\\binom{j}{2}$ and $\\delta_j$ is one for $j=3$ and zero otherwise.",
+      "id": "candidate-scores",
+      "lean_fragment": "def cutChainCandidateScores (n c : ℕ) : Set ℕ :=\n  {m | ∃ p q : ℕ, 1 ≤ p ∧ p ≤ q ∧ p + q + c = n ∧\n    cutChainConnectedSetCount (cutChainGraph p (c - 1) q) = m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $M(n,c)$ the minimum of $N(G)$ over $\\mathcal H(n,c)$, with a graph in that class attaining the minimum",
+      "id": "common-minimum",
+      "lean_fragment": "    ∃ m : ℕ, IsLeast (cutChainCandidateScores n c) m ∧\n      IsLeast (cutChainFeasibleScores.{u} n c) m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with a graph in that class attaining the minimum if and only if it is isomorphic to one of the chains of score $M(n,c)$?",
+      "id": "equality-classification",
+      "lean_fragment": "      ∀ (V : Type u) [Finite V] (G : SimpleGraph V), G.Connected →\n        Nat.card V = n → cutChainCutCount G = c →\n        (cutChainConnectedSetCount G = m ↔\n          ∃ p q : ℕ, 1 ≤ p ∧ p ≤ q ∧ p + q + c = n ∧\n            cutChainConnectedSetCount (cutChainGraph p (c - 1) q) = m ∧\n            Nonempty (G ≃g cutChainGraph p (c - 1) q))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-700e0ef3f4373ecfd803c31e6cf882c043976449",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the chains directly, requires an attained minimum over all feasible graphs and gives both directions of the minimizing isomorphism classification, including all ties.",
+      "credit": "Audace A. V. Dossou-Olory posed the earlier constructive classification problem. Ahmed Alghafri and Audace A. V. Dossou-Olory jointly presented the chain conjecture, proved the chain score formula and settled the small and large cut counts in their paper. Trureturing supplies a fixed Lean theorem for the full conjecture.",
+      "motivation": "Fixing the order and the number of cut vertices constrains how a graph can branch. The conjecture asks whether a finite list of chains determines the fewest connected induced subgraphs and every graph that attains that count.",
+      "statement": "For each $n\\ge 3$ and $1\\le c\\le n-2$, let $\\mathcal H(n,c)$ be the finite simple connected graphs of order $n$ with exactly $c$ cut vertices. Write $N(G)$ for the number of nonempty vertex subsets inducing a connected subgraph of $G$.\n\nFor $2\\le a\\le b$ with $a+b=n-c+2$, form the chain $\\operatorname{Ch}(a,c,b)$ from a path on $c$ vertices by identifying its two endpoints with the roots of gadgets of orders $a$ and $b$, respectively. When $c=1$ both roots are identified with the sole path vertex. The gadget of order two is a rooted edge, the gadget of order three is a fork rooted at the common endpoint of its two edges, and a gadget of order at least four is a cycle rooted at one of its vertices. Let $M(n,c)$ be the least of the scores of these explicit chains. Their scores can be computed by\n$$N(\\operatorname{Ch}(a,c,b))=\\binom{c-1}{2}+2c-1+(c+1)(X_a+X_b)+X_aX_b-\\delta_a-\\delta_b,$$\nwhere $X_j=\\binom{j}{2}$ and $\\delta_j$ is one for $j=3$ and zero otherwise.\n\nIs $M(n,c)$ the minimum of $N(G)$ over $\\mathcal H(n,c)$, with a graph in that class attaining the minimum if and only if it is isomorphic to one of the chains of score $M(n,c)$?",
+      "title": "The Alghafri–Dossou-Olory chain conjecture for connected induced subgraph minima"
+    },
+    "zh": {
+      "contribution": "形式化目标直接构造链图，要求全局最小值可达，并从两个方向刻画取到最小值的同构类，涵盖并列情形。",
+      "credit": "奥达斯·多苏-奥洛里提出了较早的构造性分类问题。艾哈迈德·阿尔加夫里与奥达斯·多苏-奥洛里共同发表链图猜想，证明链图计数公式，并处理割点数较小或较大的情形。Trureturing 的固定 Lean 定理覆盖完整猜想。",
+      "motivation": "固定图的阶和割点数会限制图的分支结构。猜想询问能否从有限种链图中确定连通诱导子图数的全局最小值，以及所有达到最小值的图。",
+      "statement": "对每组 $n\\ge 3$ 和 $1\\le c\\le n-2$，设 $\\mathcal H(n,c)$ 为具有 $n$ 个顶点和恰好 $c$ 个割点的有限简单连通图组成的类。记 $N(G)$ 为图 $G$ 中诱导连通子图的非空顶点子集数。\n\n给定 $2\\le a\\le b$ 且 $a+b=n-c+2$，从一条有 $c$ 个顶点的路径构造链图 $\\operatorname{Ch}(a,c,b)$，将路径的左右端点分别与阶为 $a$ 和 $b$ 的端部图的根粘合。若 $c=1$，两根都与路径的唯一顶点粘合。二阶端部图是一条以一端为根的边，三阶端部图是两条共用根的边，四阶及以上的端部图是以任一顶点为根的圈。令 $M(n,c)$ 为这些显式链图的最小计数。各链图的计数可按下式计算\n$$N(\\operatorname{Ch}(a,c,b))=\\binom{c-1}{2}+2c-1+(c+1)(X_a+X_b)+X_aX_b-\\delta_a-\\delta_b,$$\n其中 $X_j=\\binom{j}{2}$，且 $\\delta_j$ 在 $j=3$ 时为一，其余为零。\n\n在 $\\mathcal H(n,c)$ 中，$N(G)$ 的最小值是否为 $M(n,c)$？图 $G$ 取到最小值是否当且仅当它同构于上述某个计数恰为 $M(n,c)$ 的链图？",
+      "title": "阿尔加夫里与多苏-奥洛里关于连通诱导子图最小值的链图猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-200643-F9BF-CutVertexChainMinimumAndEquality",
+  "review_scope": {
+    "boundary_cases": "The single-vertex spine shares the two roots. At the maximal cut count, both end pieces are edges. Each three-vertex fork is distinct from a triangle, and the classification includes ties.",
+    "correspondence": {
+      "conclusion": "The target fixes a least element for the candidate scores and for the globally feasible scores and asserts an equivalence between attaining it and being isomorphic to a best chain.",
+      "correspondence": "Subtracting one from each end order converts the paper’s end orders to the numbers of extra vertices. The spine length is one less than the cut count. This gives exactly the stated order relation and all three rooted gadgets.",
+      "definitions": "The target implements finite simple undirected graphs, vertex deletion, connected induced vertex sets, and the explicit chain formed from a path with two rooted end pieces.",
+      "hypotheses": "The graph order is at least three, and the cut count ranges from one through two fewer than the order. The target uses those same bounds, exact vertex cardinality and exact cut cardinality.",
+      "reviewer": "site-review-bLX98qvxqJBR8ZT5mXKIlRxrMkqrFWO-rZ1mKnASrK4",
+      "scope": "The target covers the full external conjecture. The paper proves its arithmetic chain evaluation and settles the small and large cut ranges. The saved Trureturing theorem addresses the full conjecture.",
+      "source_statement": "Conjecture One on printed page four states the minimum over all feasible graphs and exactly which chains attain it. Equation One gives the evaluation of each chain established by Proposition Fifteen."
+    },
+    "dependencies": "The frozen target imports Mathlib. The paper supplies the chain construction and score formula. The cited upstream theorem is a prior solution, and the draft that adapts it requires an isomorphism between the two chain models.",
+    "domains": "The parameters and finite graph counts are natural numbers. The given inequalities select the same integers as the manuscript. Feasible graphs are connected and have the specified order and cut count.",
+    "nonvacuity": "At every admissible pair of parameters, choose the left rooted edge and use the remaining end order on the right. The paper’s Proposition Fifteen gives the exact cuts of these chains, and the least-element conditions demand attained scores.",
+    "preparer": "site-publication-700e0ef3f4373ecfd803c31e6cf882c043976449",
+    "reviewer": "site-review-bLX98qvxqJBR8ZT5mXKIlRxrMkqrFWO-rZ1mKnASrK4",
+    "source_sha256": "2e396a4c555ec36d9b32fcb431f10e4a046cb7934352aac9210bfc6a6de457e7",
+    "target_digest": "9dd7143bc2836338674facfe37bd29a211cc2dab267a27b7bbc94fe89e67c077"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ahmed Alghafri",
+      "Audace A. V. Dossou-Olory"
+    ],
+    "locator": "Section One, subsection Two, Conjecture One and Equation One, pages three and four",
+    "path": "README.md",
+    "prior_credit": "Audace A. V. Dossou-Olory posed the earlier constructive classification in Problem Two dot Eleven. Ahmed Alghafri and Audace A. V. Dossou-Olory specified the chain candidate and proved their conjecture for at most four cut vertices or at most four non-cut vertices in Theorem Two. Trureturing subsequently formalized the sharp global bound, attainment and all equality cases for the full range.",
+    "revision": "700e0ef3f4373ecfd803c31e6cf882c043976449",
+    "sha256": "2e396a4c555ec36d9b32fcb431f10e4a046cb7934352aac9210bfc6a6de457e7"
+  },
+  "source_digest": "2e396a4c555ec36d9b32fcb431f10e4a046cb7934352aac9210bfc6a6de457e7",
+  "sources": {
+    "README.md": {
+      "sha256": "2e396a4c555ec36d9b32fcb431f10e4a046cb7934352aac9210bfc6a6de457e7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\nuniverse u\n\nnoncomputable def cutChainConnectedSetCount {V : Type*} (G : SimpleGraph V) : ℕ :=\n  Nat.card {S : Set V // (G.induce S).Connected}\n\nnoncomputable def cutChainCutCount {V : Type*} (G : SimpleGraph V) : ℕ :=\n  Nat.card {v : V // ¬ (G.induce ({v}ᶜ : Set V)).Connected}\n\n/-- The spine has `length + 1` vertices. Each gadget contributes its non-root vertices. -/\nabbrev CutChainVertex (p length q : ℕ) := Fin (length + 1) ⊕ (Fin p ⊕ Fin q)\n\n/-- One orientation of the edges of the spine and its two rooted gadgets. -/\ndef cutChainArc (p length q : ℕ) : CutChainVertex p length q → CutChainVertex p length q → Prop\n  | .inl i, .inl j => i.val + 1 = j.val\n  | .inl i, .inr (.inl j) => i.val = 0 ∧ (p ≤ 2 ∨ j.val = 0 ∨ j.val + 1 = p)\n  | .inl i, .inr (.inr j) => i.val = length ∧ (q ≤ 2 ∨ j.val = 0 ∨ j.val + 1 = q)\n  | .inr (.inl i), .inr (.inl j) => 3 ≤ p ∧ i.val + 1 = j.val\n  | .inr (.inr i), .inr (.inr j) => 3 ≤ q ∧ i.val + 1 = j.val\n  | _, _ => False\n\ndef cutChainGraph (p length q : ℕ) : SimpleGraph (CutChainVertex p length q) :=\n  SimpleGraph.fromRel (cutChainArc p length q)\n\n/-- The scores obtained by evaluating the explicit chains at the prescribed order and cut count. -/\ndef cutChainCandidateScores (n c : ℕ) : Set ℕ :=\n  {m | ∃ p q : ℕ, 1 ≤ p ∧ p ≤ q ∧ p + q + c = n ∧\n    cutChainConnectedSetCount (cutChainGraph p (c - 1) q) = m}\n\ndef cutChainFeasibleScores (n c : ℕ) : Set ℕ :=\n  {m | ∃ (V : Type u) (_ : Finite V) (G : SimpleGraph V), G.Connected ∧\n    Nat.card V = n ∧ cutChainCutCount G = c ∧ cutChainConnectedSetCount G = m}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n c : ℕ, 3 ≤ n → 1 ≤ c → c ≤ n - 2 →\n    ∃ m : ℕ, IsLeast (cutChainCandidateScores n c) m ∧\n      IsLeast (cutChainFeasibleScores.{u} n c) m ∧\n      ∀ (V : Type u) [Finite V] (G : SimpleGraph V), G.Connected →\n        Nat.card V = n → cutChainCutCount G = c →\n        (cutChainConnectedSetCount G = m ↔\n          ∃ p q : ℕ, 1 ≤ p ∧ p ≤ q ∧ p + q + c = n ∧\n            cutChainConnectedSetCount (cutChainGraph p (c - 1) q) = m ∧\n            Nonempty (G ≃g cutChainGraph p (c - 1) q))\n",
+    "state": "preparing",
+    "target_digest": "9dd7143bc2836338674facfe37bd29a211cc2dab267a27b7bbc94fe89e67c077"
+  },
+  "target_id": "proposition"
+}

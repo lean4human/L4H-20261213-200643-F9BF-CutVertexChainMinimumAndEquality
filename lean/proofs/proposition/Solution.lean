@@ -347,5 +347,3 @@ theorem wishpool_solution : wishpool_target_prop := by
   · rintro ⟨p, q, hp, hpq, hsum, hs, ⟨j⟩⟩
     let i := chainBridge p (c - 1) q
     exact ⟨p, q, hp, hpq, hsum, (connectedSetCount_iso i).symm.trans hs, ⟨j.trans i⟩⟩
-
-#print axioms wishpool_solution

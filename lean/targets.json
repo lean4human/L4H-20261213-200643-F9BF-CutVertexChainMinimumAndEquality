@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9dd7143bc2836338674facfe37bd29a211cc2dab267a27b7bbc94fe89e67c077",
-      "source": {
-        "revision": "700e0ef3f4373ecfd803c31e6cf882c043976449",
-        "path": "README.md",
-        "sha256": "2e396a4c555ec36d9b32fcb431f10e4a046cb7934352aac9210bfc6a6de457e7",
-        "authors": [
-          "Ahmed Alghafri",
-          "Audace A. V. Dossou-Olory"
-        ],
-        "locator": "Section One, subsection Two, Conjecture One and Equation One, pages three and four",
-        "prior_credit": "Audace A. V. Dossou-Olory posed the earlier constructive classification in Problem Two dot Eleven. Ahmed Alghafri and Audace A. V. Dossou-Olory specified the chain candidate and proved their conjecture for at most four cut vertices or at most four non-cut vertices in Theorem Two. Trureturing subsequently formalized the sharp global bound, attainment and all equality cases for the full range."
-      },
       "reading": {
         "en": {
           "statement": "For each $n\\ge 3$ and $1\\le c\\le n-2$, let $\\mathcal H(n,c)$ be the finite simple connected graphs of order $n$ with exactly $c$ cut vertices. Write $N(G)$ for the number of nonempty vertex subsets inducing a connected subgraph of $G$.\n\nFor $2\\le a\\le b$ with $a+b=n-c+2$, form the chain $\\operatorname{Ch}(a,c,b)$ from a path on $c$ vertices by identifying its two endpoints with the roots of gadgets of orders $a$ and $b$, respectively. When $c=1$ both roots are identified with the sole path vertex. The gadget of order two is a rooted edge, the gadget of order three is a fork rooted at the common endpoint of its two edges, and a gadget of order at least four is a cycle rooted at one of its vertices. Let $M(n,c)$ be the least of the scores of these explicit chains. Their scores can be computed by\n$$N(\\operatorname{Ch}(a,c,b))=\\binom{c-1}{2}+2c-1+(c+1)(X_a+X_b)+X_aX_b-\\delta_a-\\delta_b,$$\nwhere $X_j=\\binom{j}{2}$ and $\\delta_j$ is one for $j=3$ and zero otherwise.\n\nIs $M(n,c)$ the minimum of $N(G)$ over $\\mathcal H(n,c)$, with a graph in that class attaining the minimum if and only if it is isomorphic to one of the chains of score $M(n,c)$?",
@@ -36,7 +23,44 @@
           "title": "阿尔加夫里与多苏-奥洛里关于连通诱导子图最小值的链图猜想",
           "value": "完整形式化从有限个显式链图确定最小值，并核对所有取到最小值的同构类，包括并列情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The single-vertex spine shares the two roots. At the maximal cut count, both end pieces are edges. Each three-vertex fork is distinct from a triangle, and the classification includes ties.",
+        "correspondence": {
+          "conclusion": "The target fixes a least element for the candidate scores and for the globally feasible scores and asserts an equivalence between attaining it and being isomorphic to a best chain.",
+          "correspondence": "Subtracting one from each end order converts the paper’s end orders to the numbers of extra vertices. The spine length is one less than the cut count. This gives exactly the stated order relation and all three rooted gadgets.",
+          "definitions": "The target implements finite simple undirected graphs, vertex deletion, connected induced vertex sets, and the explicit chain formed from a path with two rooted end pieces.",
+          "hypotheses": "The graph order is at least three, and the cut count ranges from one through two fewer than the order. The target uses those same bounds, exact vertex cardinality and exact cut cardinality.",
+          "reviewer": "site-review-bLX98qvxqJBR8ZT5mXKIlRxrMkqrFWO-rZ1mKnASrK4",
+          "scope": "The target covers the full external conjecture. The paper proves its arithmetic chain evaluation and settles the small and large cut ranges. The saved Trureturing theorem addresses the full conjecture.",
+          "source_statement": "Conjecture One on printed page four states the minimum over all feasible graphs and exactly which chains attain it. Equation One gives the evaluation of each chain established by Proposition Fifteen."
+        },
+        "dependencies": "The frozen target imports Mathlib. The paper supplies the chain construction and score formula. The cited upstream theorem is a prior solution, and the draft that adapts it requires an isomorphism between the two chain models.",
+        "domains": "The parameters and finite graph counts are natural numbers. The given inequalities select the same integers as the manuscript. Feasible graphs are connected and have the specified order and cut count.",
+        "evidence": {
+          "audit_sha256": "c6034ff322958cd237401af159633d58fae49e0b07cf7ed4d0d598283889398a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1f3237df43325343a09a9327a0372c1ee8eb9649b3b8a18dc9cb1d0ea792b5e"
+        },
+        "nonvacuity": "At every admissible pair of parameters, choose the left rooted edge and use the remaining end order on the right. The paper’s Proposition Fifteen gives the exact cuts of these chains, and the least-element conditions demand attained scores.",
+        "preparer": "site-publication-700e0ef3f4373ecfd803c31e6cf882c043976449",
+        "reviewer": "site-review-bLX98qvxqJBR8ZT5mXKIlRxrMkqrFWO-rZ1mKnASrK4",
+        "source_sha256": "2e396a4c555ec36d9b32fcb431f10e4a046cb7934352aac9210bfc6a6de457e7",
+        "target_digest": "9dd7143bc2836338674facfe37bd29a211cc2dab267a27b7bbc94fe89e67c077"
+      },
+      "source": {
+        "authors": [
+          "Ahmed Alghafri",
+          "Audace A. V. Dossou-Olory"
+        ],
+        "locator": "Section One, subsection Two, Conjecture One and Equation One, pages three and four",
+        "path": "README.md",
+        "prior_credit": "Audace A. V. Dossou-Olory posed the earlier constructive classification in Problem Two dot Eleven. Ahmed Alghafri and Audace A. V. Dossou-Olory specified the chain candidate and proved their conjecture for at most four cut vertices or at most four non-cut vertices in Theorem Two. Trureturing subsequently formalized the sharp global bound, attainment and all equality cases for the full range.",
+        "revision": "700e0ef3f4373ecfd803c31e6cf882c043976449",
+        "sha256": "2e396a4c555ec36d9b32fcb431f10e4a046cb7934352aac9210bfc6a6de457e7"
+      },
+      "state": "ready",
+      "target_digest": "9dd7143bc2836338674facfe37bd29a211cc2dab267a27b7bbc94fe89e67c077"
     }
   }
 }

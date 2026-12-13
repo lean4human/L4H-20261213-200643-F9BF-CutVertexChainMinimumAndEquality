@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest order is three and the largest cut count is the order minus two, both included.",
+      "clause": "admissible-graphs",
+      "conclusion": "The feasible scores are the connected-set counts of exactly the graphs in the stated class.",
+      "definitions": "Connectedness, carrier cardinality and the exact cardinality of the cut set define the feasible graph class.",
+      "dependencies": "This clause uses Mathlib simple graphs and finite cardinality, together with the explicitly defined cut count.",
+      "hypotheses": "Order is at least three. Cut count is positive and at most the order minus two in both the manuscript and the target.",
+      "nonvacuity": "The paper’s explicit chain with one edge at the left end and the remaining vertices in the right end piece supplies a feasible graph.",
+      "quantifiers": "The target ranges over every admissible natural order and cut count, and every simple graph on a finite carrier.",
+      "scope_and_credit": "Alghafri and Dossou-Olory define the graph class in the introduction and quantify over the full range in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons contribute one each. The empty set contributes zero because its induced vertex type is empty.",
+      "clause": "connected-set-count",
+      "conclusion": "The counted quantity is the number of nonempty connected induced vertex sets used throughout the conjecture.",
+      "definitions": "Mathlib connectedness includes nonemptiness, and graph induction keeps all original edges between selected vertices.",
+      "dependencies": "This count uses graph induction, Mathlib connectedness and natural cardinality of a subtype.",
+      "hypotheses": "The ambient graph class is finite, so the subtype cardinality denotes the finite number of qualifying subsets.",
+      "nonvacuity": "Every feasible graph has at least three vertices and consequently has connected singleton subsets.",
+      "quantifiers": "Every vertex subset is considered once through the subtype of sets satisfying induced connectedness.",
+      "scope_and_credit": "The count is the one defined in the paper’s introduction and used in its exact chain score formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even at order three the deletion leaves two vertices, so the count does not depend on the empty graph convention.",
+      "clause": "cut-vertex-count",
+      "conclusion": "The negation of connectedness after vertex deletion identifies exactly the cut vertices.",
+      "definitions": "Induction on the complement of the singleton performs vertex deletion and removes every incident edge.",
+      "dependencies": "The definition uses the complement of a singleton, graph induction and natural subtype cardinality in Mathlib.",
+      "hypotheses": "The cut count is used for graphs already assumed connected, with at least three vertices.",
+      "nonvacuity": "A path on three vertices illustrates the allowed case with a single cut at its middle vertex.",
+      "quantifiers": "The subtype ranges over every vertex of a finite graph when computing the exact cut count.",
+      "scope_and_credit": "The deletion criterion is the one stated in the original paper’s graph definitions on printed page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One extra vertex gives a rooted edge, two give a fork, and three or more give a cycle with the spine endpoint as its root.",
+      "clause": "chain-graph",
+      "conclusion": "The two end roots coincide at the unique spine vertex when there is exactly one cut. Otherwise they are the two endpoints.",
+      "definitions": "The tagged carrier splits into the spine and the extra vertices of each end piece. Symmetrized adjacency encodes the path, the rooted edge, the fork and the rooted cycle.",
+      "dependencies": "The construction uses finite index types, disjoint sums and Mathlib simple graphs formed from a directed relation.",
+      "hypotheses": "Each end order is at least two and its Lean parameter counts the vertices besides its root. The spine parameter counts its edges.",
+      "nonvacuity": "Taking the smallest allowed left end order always leaves an allowed right end order under the stated order and cut constraints.",
+      "quantifiers": "Each ordered pair of eligible end orders determines one chain up to graph isomorphism.",
+      "scope_and_credit": "The construction is the chain in the authors’ subsection on chains and Figure One, including the prohibition of a triangle gadget.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single spine vertex the binomial spine term vanishes. The indicator subtracts one for each three-vertex fork.",
+      "clause": "candidate-scores",
+      "conclusion": "The target describes the finite candidate score set used to define the least chain score. The displayed evaluation is already provided by Proposition Fifteen.",
+      "definitions": "The target scores the explicit graph by induced connected vertex sets. Equation One is an established evaluation of that same count.",
+      "dependencies": "The formal score depends on the explicit chain construction and connected-set count. The displayed arithmetic identity is cited from the paper.",
+      "hypotheses": "The ordered positive end parameters sum with the spine order to the total order. They correspond to the end orders reduced by one.",
+      "nonvacuity": "The left end can be an edge and the right end can contain all remaining end vertices, so the finite score set is nonempty.",
+      "quantifiers": "Candidate scores range over all ordered end orders at the fixed graph order and cut count.",
+      "scope_and_credit": "Equation One and Proposition Fifteen belong to Alghafri and Dossou-Olory. The conjecture uses those established candidate values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full range includes the endpoint cases settled by the paper and the interior range restated among the open problems.",
+      "clause": "common-minimum",
+      "conclusion": "The least chain score equals the attained global minimum among all feasible graphs, with the inequality directed as a lower bound.",
+      "definitions": "A least element belongs to its score set and is at most every member of that set, assuring both attainment and the universal lower bound.",
+      "dependencies": "The target uses the two finite graph score descriptions and mathlib’s least-element predicate on natural scores.",
+      "hypotheses": "Both score sets use the same fixed order and cut count. The feasible set requires connectedness and the candidate set requires the ordered parameters.",
+      "nonvacuity": "The explicit chains exist in the full domain, and membership in each least-element statement requires a score witness.",
+      "quantifiers": "For each admissible order and exact positive cut count, there is a common score for two least-element statements.",
+      "scope_and_credit": "This is the minimum assertion of Conjecture One, with the paper’s partial cases attributed to Theorem Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target allows every tied best chain. The paper exhibits a tie at order twelve with six cut vertices.",
+      "clause": "equality-classification",
+      "conclusion": "Every minimizer is isomorphic to a best chain, and every feasible graph isomorphic to such a chain attains the minimum.",
+      "definitions": "The right side requires graph isomorphism to a chain whose own connected-set count is the shared least element.",
+      "dependencies": "The classification uses Mathlib graph isomorphism and the same two score definitions as the minimum statement.",
+      "hypotheses": "Connectedness, exact order and exact cut count precede both directions, and the chain witnesses satisfy the same parameter conditions as the candidate set.",
+      "nonvacuity": "The least-element condition on the candidate set gives a best chain, and the least-element condition on the feasible set gives an attaining graph.",
+      "quantifiers": "For every graph on a finite carrier in the stated class, the equivalence quantifies over all eligible ordered end parameters.",
+      "scope_and_credit": "This is the full equality classification in Conjecture One. The separately stated rooted block bound and unicyclic problem have distinct domains or conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1f3237df43325343a09a9327a0372c1ee8eb9649b3b8a18dc9cb1d0ea792b5e",
+  "repository": "lean4human/L4H-20261213-200643-F9BF-CutVertexChainMinimumAndEquality",
+  "reviewer_operation": "site-review-bLX98qvxqJBR8ZT5mXKIlRxrMkqrFWO-rZ1mKnASrK4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and Lean target cover the entirety of Conjecture One in the first arXiv version. The paper attributes the earlier constructive question to Dossou-Olory and gives the more specific chain conjecture in the joint work. The hypotheses, score, two minima and both directions of the equality classification occur in the target. Proposition Fifteen supplies the score formula displayed in the manuscript. The later fixed Trureturing theorem is credited as a prior solution for the whole range.",
+  "source_digest": "2e396a4c555ec36d9b32fcb431f10e4a046cb7934352aac9210bfc6a6de457e7",
+  "target_id": "proposition"
+}
